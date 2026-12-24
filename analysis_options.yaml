@@ -1,0 +1,9 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - linux/**
+    - windows/**
+    - lib/gen/** # generated protobuf code: protoc comments are not ours to lint

@@ -1,0 +1,1411 @@
+{
+  "@@locale": "pt",
+  "langPt": "Português",
+  "langEn": "English",
+  "langEs": "Español",
+  "paymentVia": "Pagamento via",
+  "@paymentVia": {
+    "description": "Before the ibirapay wordmark on customer-facing payment screens"
+  },
+  "payTitle": "Cobrar",
+  "payTitleSale": "Cobrar · venda #{id}",
+  "payTotal": "Total a receber",
+  "payRemaining": "Falta receber",
+  "payTotalPaid": "Total {total} · pago {paid}",
+  "payChoose": "Escolha a forma de pagamento",
+  "payBackToCart": "Voltar ao carrinho",
+  "payVia": "Pagamento via",
+  "railPix": "Pix",
+  "railPixSub": "Confirmação em segundos",
+  "railCard": "Cartão",
+  "railCardSub": "Crédito ou débito",
+  "railDebit": "Cartão débito",
+  "railCredit": "Cartão crédito",
+  "railCardTap": "Cartão · Tap no app MP",
+  "railCardQr": "Cartão · QR no celular",
+  "railBitcoin": "Bitcoin",
+  "railBitcoinSub": "Lightning",
+  "railStable": "Stablecoin",
+  "railStableSub": "USDT ou USDC",
+  "railCash": "Dinheiro",
+  "railCashSub": "Calcula o troco",
+  "cardWhich": "Débito ou crédito?",
+  "statusPending": "aguardando",
+  "statusSettled": "recebido",
+  "statusExpired": "expirado",
+  "statusLate": "fora da venda",
+  "detailChange": "recebido {received}, troco {change}",
+  "detailSats": "{sats} sats",
+  "detailRef": "ref {ref}",
+  "cancelCharge": "Cancelar cobrança",
+  "endCharge": "Encerrar cobrança",
+  "exchangeToConfirm": "Depósito de corretora a confirmar",
+  "exchangeDeposit": "Depósito de corretora",
+  "close": "Fechar",
+  "back": "Voltar",
+  "saleNotFinished": "Venda NÃO finalizada: {error}",
+  "mpStillProcessing": "O Mercado Pago ainda está processando um pagamento dessa cobrança: aguarde.",
+  "cancelFailed": "Não consegui cancelar: {error}",
+  "amountTitle": "{rail} · falta {amount}",
+  "amountReceived": "Valor recebido",
+  "amountValue": "Valor",
+  "amountInvalid": "Valor inválido",
+  "amountChange": "Troco {amount}",
+  "amountOver": "Maior que o restante",
+  "amountWillRemain": "Restará {amount} para outra forma",
+  "refNsu": "NSU / autorização (opcional)",
+  "refPix": "ID da transação Pix (opcional)",
+  "confirmCash": "Recebido",
+  "confirmPixQr": "Gerar QR Pix",
+  "confirmPixBank": "Pix conferido no app do banco",
+  "confirmLn": "Gerar QR Lightning",
+  "confirmStable": "Escolher USDT ou USDC",
+  "confirmCardQr": "Gerar QR do cartão",
+  "confirmTap": "Cobrar no app (Tap)",
+  "confirmCardMachine": "Aprovado na maquininha",
+  "lnTitle": "Bitcoin Lightning · {amount} = {sats} sats",
+  "copy": "Copiar",
+  "copyInvoice": "Copiar invoice",
+  "copyAddress": "Copiar endereço",
+  "copyPix": "Copiar Pix copia e cola",
+  "copyLink": "Copiar link",
+  "stablePayWith": "Pagar {amount} com",
+  "stableWhichNetwork": "{coin} · em qual rede?",
+  "noShopAddress": "sem endereço da loja",
+  "polygonTitle": "{coin} Polygon · {amount}",
+  "polygonHint": "Envie {units} pela rede POLYGON. O valor que chega precisa ser esse: a taxa de saque da corretora é por conta do cliente. Inclui taxa de rede de {fee}.",
+  "solanaTitle": "{coin} Solana · {amount}",
+  "solanaHint": "Leia com a carteira (Phantom, Solflare, Backpack): {units} para a loja + taxa IBIRAPAY de {fee}, mais a taxa da rede em SOL.",
+  "solanaExchange": "Pagando de uma corretora?",
+  "solanaExchangeHint": "Envie exatamente {units} pela rede SOLANA para este endereço. O valor que chega precisa ser esse: a taxa de saque da corretora é por conta do cliente.",
+  "exchangeBusyAny": "Outra cobrança de corretora em {coin} está aberta (neste ou em outro caixa): receba ou encerre aquela primeiro.",
+  "exchangeBusy": "Outra cobrança de corretora em {coin} está aberta: receba ou encerre aquela primeiro.",
+  "endChargeTitle": "Encerrar a cobrança?",
+  "endChargeBody": "Só encerre se o cliente NÃO vai enviar mais nada. O restante da venda fica livre agora para outra forma de pagamento. O que ele já enviou até agora ainda entra na venda (a rede é conferida em cerca de 3 minutos). O que for enviado depois fica registrado fora da venda.",
+  "lnStopBody": "Só encerre se o cliente NÃO vai pagar este QR. O valor fica livre agora para outra forma de pagamento. A cobrança continua no nó Lightning: se ele pagar antes de outra forma cobrir o valor, ela entra nesta venda; se pagar depois, fica registrada fora da venda.",
+  "showQr": "Mostrar o QR de novo",
+  "cancelTapTitle": "Cancelar o Tap?",
+  "cancelTapBody": "Só cancele se você NÃO cobrou {amount} no app Mercado Pago. Um Tap cobrado depois disso não entra nesta venda.",
+  "confirmIpTap": "Cobrar no app InfinitePay",
+  "ipTapTitle": "Aproximação · {amount}",
+  "@ipTapTitle": {"placeholders": {"amount": {"type": "String"}}},
+  "ipTapHint": "Conclua no app InfinitePay: o cliente aproxima o cartão. Esta tela fecha sozinha quando a InfinitePay responder.",
+  "cancelIpTapBody": "Só cancele se a InfinitePay NÃO cobrou {amount}: confira no app InfinitePay. Uma cobrança aprovada que chegar depois ainda entra nesta venda.",
+  "@cancelIpTapBody": {"placeholders": {"amount": {"type": "String"}}},
+  "ipTapFailed": "A InfinitePay não aprovou a cobrança. Tente de novo ou use outra forma de pagamento.",
+  "testNoMoney": "TESTE, SEM DINHEIRO REAL · ",
+  "testShort": "TESTE · ",
+  "pixTitle": "Pix · {amount}",
+  "cardTitle": "Cartão · {amount}",
+  "cardHint": "O cliente aponta a câmera e paga com o cartão no próprio celular",
+  "tapTitle": "Tap · {amount}",
+  "tapHint": "Cobre exatamente {amount} no app Mercado Pago (Cobrar > Tap) e aproxime o cartão",
+  "stableReceived": "Recebido {got} de {total} {coin}",
+  "stableMissing": " · faltam {missing}",
+  "partialPaid": "Pagamento PARCIAL: {got} de {total}. Falta {missing} em outra forma de pagamento.",
+  "chargeOverdue": "Cobrança vencida: o que já foi enviado ainda está sendo conferido",
+  "paymentReceived": "Pagamento recebido",
+  "chargeExpired": "Cobrança expirada",
+  "waitingExpires": "Aguardando pagamento · expira em {time}",
+  "understood": "Entendi",
+  "closeQr": "Fechar QR",
+  "@payTitleSale": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "@payTotalPaid": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      }
+    }
+  },
+  "@detailChange": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "@detailSats": {
+    "placeholders": {
+      "sats": {
+        "type": "String"
+      }
+    }
+  },
+  "@detailRef": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "@saleNotFinished": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@cancelFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "@amountTitle": {
+    "placeholders": {
+      "rail": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@amountChange": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@amountWillRemain": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@lnTitle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "sats": {
+        "type": "String"
+      }
+    }
+  },
+  "@stablePayWith": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@stableWhichNetwork": {
+    "placeholders": {
+      "coin": {
+        "type": "String"
+      }
+    }
+  },
+  "@polygonTitle": {
+    "placeholders": {
+      "coin": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@polygonHint": {
+    "placeholders": {
+      "units": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "@solanaTitle": {
+    "placeholders": {
+      "coin": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@solanaHint": {
+    "placeholders": {
+      "units": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "@solanaExchangeHint": {
+    "placeholders": {
+      "units": {
+        "type": "String"
+      }
+    }
+  },
+  "@exchangeBusyAny": {
+    "placeholders": {
+      "coin": {
+        "type": "String"
+      }
+    }
+  },
+  "@exchangeBusy": {
+    "placeholders": {
+      "coin": {
+        "type": "String"
+      }
+    }
+  },
+  "@cancelTapBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@pixTitle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@cardTitle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@tapTitle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@tapHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@stableReceived": {
+    "placeholders": {
+      "got": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "coin": {
+        "type": "String"
+      }
+    }
+  },
+  "@stableMissing": {
+    "placeholders": {
+      "missing": {
+        "type": "String"
+      }
+    }
+  },
+  "@partialPaid": {
+    "placeholders": {
+      "got": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "missing": {
+        "type": "String"
+      }
+    }
+  },
+  "@waitingExpires": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "offerArrived": "Chegou {units}{coin} de corretora às {time}. Confirme só se o cliente mostrou este saque.",
+  "@offerArrived": {
+    "placeholders": {
+      "units": {
+        "type": "String"
+      },
+      "coin": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notThisSale": "Não é desta venda",
+  "confirm": "Confirmar",
+  "productsTitle": "Produtos",
+  "newGroupTooltip": "Novo produto com variações (tamanho, cor)",
+  "stockCount": "Contagem de estoque",
+  "countSaved": "Contagem salva: {n} produto(s) ajustado(s)",
+  "@countSaved": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "countShort": "Contagem",
+  "newProduct": "Novo produto",
+  "searchHint": "Buscar por nome ou código",
+  "noProducts": "Nenhum produto",
+  "groupSub": "Produto com variações (tamanho, cor)",
+  "newVariant": "Nova variação",
+  "addedOne": "+1 {name}",
+  "@addedOne": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moveStock": "Movimentar estoque",
+  "edit": "Editar",
+  "tagLow": "Estoque acabando",
+  "tagNegative": "Estoque negativo",
+  "tagExpiredLot": "Lote vencido",
+  "editProduct": "Editar produto",
+  "newWeighed": "Novo produto pesado (PLU da balança {plu})",
+  "@newWeighed": {
+    "placeholders": {
+      "plu": {
+        "type": "String"
+      }
+    }
+  },
+  "photo": "Foto",
+  "addPhoto": "Adicionar foto",
+  "changePhoto": "Trocar foto",
+  "gtinBad": "Dígito verificador não confere: será usado como código interno",
+  "nameLabel": "Nome",
+  "pricePerKg": "Preço por kg (R$)",
+  "priceLabel": "Preço (R$)",
+  "soldBy": "Vendido por",
+  "unitUn": "Unidade",
+  "unitKg": "Quilo (kg)",
+  "costPerKg": "Custo por kg (R$), opcional",
+  "costLabel": "Custo (R$), opcional",
+  "costHelp": "Para o lucro no extrato",
+  "initStockKg": "Estoque inicial (kg)",
+  "initStockUn": "Estoque inicial (unidades)",
+  "stockUseMove": "Estoque: {qty} (use \"Movimentar estoque\")",
+  "@stockUseMove": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "trackLots": "Controlar lote e validade",
+  "trackLotsSub": "A entrada pede o lote; a venda sai primeiro do que vence antes",
+  "minKg": "Avisar quando restar até (kg)",
+  "minUn": "Avisar quando restar até (un)",
+  "formInvalid": "Preencha código, nome, preço, custo e estoque válidos",
+  "codeTaken": "Código já cadastrado",
+  "saveError": "Erro ao salvar: {error}",
+  "@saveError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "photoError": "Não consegui obter a foto: {error}",
+  "@photoError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "cancel": "Cancelar",
+  "save": "Salvar",
+  "kindPurchase": "Compra",
+  "kindLoss": "Perda",
+  "kindReturn": "Devolução",
+  "kindAdjust": "Ajuste",
+  "kindCount": "Contagem",
+  "kindSale": "Venda",
+  "kindRefund": "Estorno",
+  "kindBox": "Compra por caixa",
+  "stockNowOf": "{name} · estoque agora ",
+  "@stockNowOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "box": "Caixa",
+  "packChip": "{label} · {n} un",
+  "@packChip": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "howManyBoxes": "Quantas caixas",
+  "boxCost": "Custo da caixa (R$), opcional",
+  "boxCostHelp": "Atualiza o custo de cada unidade",
+  "qtyKg": "Quantidade (kg)",
+  "qtyUn": "Quantidade (unidades)",
+  "adjustHelp": "Use - para tirar",
+  "lot": "Lote",
+  "expiryOptional": "Validade (dia/mês/ano), opcional",
+  "noteOptional": "Observação (opcional)",
+  "lots": "Lotes",
+  "expiresOn": " · vence {date}",
+  "@expiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "lastMoves": "Últimos movimentos",
+  "lastMovesNone": "Últimos movimentos: nenhum",
+  "enterLot": "Informe o lote",
+  "badExpiry": "Validade inválida: use dia/mês/ano, ex.: 30/11/2026",
+  "enterBoxes": "Informe quantas caixas",
+  "badBoxCost": "Custo da caixa inválido",
+  "enterQty": "Informe a quantidade",
+  "saveCount": "Salvar contagem",
+  "systemQty": "sistema: {qty}",
+  "@systemQty": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "badQtyIn": "Quantidade inválida em {name}",
+  "@badQtyIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boxOf": "Caixa de {name}",
+  "@boxOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "boxBarcode": "Código de barras da caixa",
+  "unitsInBox": "Unidades dentro da caixa",
+  "boxNameOpt": "Nome (opcional), ex.: fardo",
+  "boxesTitle": "Caixas (compra por caixa, venda por unidade)",
+  "removeBox": "Remover caixa",
+  "addBox": "Adicionar caixa",
+  "groupTitle": "Produto com variações",
+  "groupNameLabel": "Nome (ex.: Camiseta)",
+  "groupNameHelp": "Depois você cadastra tamanho/cor, cada um com seu código e preço",
+  "continueLabel": "Continuar",
+  "newVariantOf": "Nova variação de {name}",
+  "@newVariantOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "variantLabel": "Variação (ex.: M, azul)",
+  "barcodeOrInternal": "Código de barras ou interno",
+  "variantNumbers": "Preço, custo e estoque precisam ser números",
+  "noVariantsYet": "{name} ainda não tem variações",
+  "@noVariantsYet": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "scanTitle": "Ler código",
+  "torch": "Lanterna",
+  "scanCameraOff": "Câmera indisponível ({code}). Libere a permissão de câmera do app.",
+  "@scanCameraOff": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "tryAgain": "Tentar de novo",
+  "lastCode": "Último código: {code}",
+  "@lastCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "scanDone": "Concluir",
+  "scanHint": "Aponte para o código de barras",
+  "photoTitle": "Foto do produto",
+  "cameraOff": "Câmera indisponível: {error}",
+  "@cameraOff": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "shotFailed": "Não consegui tirar a foto: {error}",
+  "@shotFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "takePhoto": "Tirar foto",
+  "centerProduct": "Centralize o produto no quadro",
+  "salesTitle": "Vendas e estornos",
+  "periodToday": "Hoje",
+  "periodYesterday": "Ontem",
+  "periodWeek": "7 dias",
+  "owedTitle": "Devoluções a enviar ({n})",
+  "@owedTitle": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "salesSection": "Vendas",
+  "saleNo": "Venda #{id}",
+  "@saleNo": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "tagPaid": "Paga",
+  "tagRefunded": "Estornada",
+  "tagDepixReversed": "Pix revertida",
+  "noSales": "Nenhuma venda no período",
+  "alreadySent": "Já enviei",
+  "owedRefundOf": "Devolução da venda #{id}",
+  "@owedRefundOf": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "sendRef": "Referência do envio ({rail})",
+  "@sendRef": {
+    "placeholders": {
+      "rail": {
+        "type": "String"
+      }
+    }
+  },
+  "sendRefHelp": "Pix: código E2E · cripto: hash da transação",
+  "ownerActionSent": "confirmar devolução enviada",
+  "ownerActionRefund": "estornar venda",
+  "ownerPin": "PIN do dono: {action}",
+  "@ownerPin": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPin": "PIN das configurações",
+  "fieldRequired": "Campo obrigatório",
+  "fieldBadNumber": "Valor inválido",
+  "pinForgotHint": "Esqueceu o PIN? Só um reset de fábrica reabre as configurações.",
+  "galleryTab": "Galeria do aparelho",
+  "cameraTab": "Câmera",
+  "galleryEmpty": "Nenhuma imagem no aparelho",
+  "galleryPerm": "Toque para permitir o acesso às imagens do aparelho",
+  "galleryDenied": "Acesso às imagens negado. Libere nas configurações do aparelho ou reprovisione o caixa.",
+  "noPinTitle": "Este caixa não tem PIN",
+  "noPinBody": "As configurações e as ações do dono ficam fechadas até o PIN ser definido pelo provisionamento do aparelho (tool/provision.py, com o aparelho no cabo).",
+  "pinLabel": "PIN",
+  "pinEnter": "Entrar",
+  "total": "Total",
+  "refundAt": "Estorno em {when}: {reason}",
+  "@refundAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "refundDrawerOut": "saiu da gaveta",
+  "refundSentRef": "enviado {ref}",
+  "@refundSentRef": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "refundToSend": "a enviar",
+  "refundSale": "Estornar venda",
+  "refundThisSale": "Estornar esta venda?",
+  "refundReason": "Motivo do estorno",
+  "reasonQuit": "Cliente desistiu",
+  "reasonDefect": "Produto com defeito",
+  "reasonTypo": "Erro de digitação",
+  "reasonOther": "Outro",
+  "reasonWhich": "Qual o motivo?",
+  "reasonDetail": "Detalhe (opcional)",
+  "refundDrawer": "Sai {amount} do dinheiro da gaveta agora.",
+  "@refundDrawer": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "refundManual": "Você precisa devolver {amount} por fora (Pix, cartão, Lightning, cripto) e anotar a referência.",
+  "@refundManual": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "refundFinal": "O estoque volta. Isso não pode ser desfeito.",
+  "refundAmount": "Estornar {amount}",
+  "@refundAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "saleRefundedDone": "Venda estornada",
+  "tabSale": "Venda",
+  "tabCash": "Caixa",
+  "tabStatement": "Extrato",
+  "tabStock": "Estoque",
+  "tabSettings": "Ajustes",
+  "modeCatalog": "Catálogo",
+  "modePos": "POS",
+  "shiftClosed": "Caixa fechado · toque para abrir",
+  "shiftSince": "{who} · caixa desde {when}",
+  "@shiftSince": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "shiftStale": "{who} · caixa desde {when} · feche e confira",
+  "@shiftStale": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "searchProductHint": "Buscar produto ou código",
+  "catAll": "Todos",
+  "catNew": "Categoria",
+  "cartItems": "{n, plural, =1{1 item} other{{n} itens}}",
+  "@cartItems": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cartView": "Ver carrinho",
+  "charge": "Cobrar",
+  "chargeAmount": "Cobrar {amount}",
+  "@chargeAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "chargeF2": "Cobrar (F2)",
+  "cartTitle": "Carrinho",
+  "cartEmpty": "Carrinho vazio",
+  "cartEmptyHint": "Leia um código de barras",
+  "cancelSale": "Cancelar venda",
+  "cartEach": "{price} cada",
+  "@cartEach": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "removeOne": "Tirar um",
+  "addOne": "Mais um",
+  "posAmountLabel": "Valor da venda",
+  "posDescription": "+ Descrição",
+  "posDescriptionHide": "Ocultar descrição",
+  "posDescriptionHint": "Descrição (opcional)",
+  "deskKeysIntro": "Também vale o teclado numérico:",
+  "deskKeyCharge": "cobra",
+  "deskKeyErase": "apaga",
+  "deskKeyClear": "limpa",
+  "deskLastSales": "Últimas vendas",
+  "posMax": "Valor máximo: R$ 99.999,99",
+  "posClear": "Apagar tudo",
+  "posBackspace": "Apagar um dígito",
+  "batteryLow": "Bateria fraca ({pct}%). Conecte o carregador.",
+  "@batteryLow": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "avisosCount": "{n, plural, =1{1 aviso do caixa} other{{n} avisos do caixa}}",
+  "@avisosCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "avisosView": "Ver",
+  "avisosTitle": "Avisos do caixa",
+  "resumeSale": "Venda #{id} tem pagamento recebido e não foi finalizada",
+  "@resumeSale": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "resume": "Retomar",
+  "latePaid": "{n} pagamento(s) recebido(s) fora da venda: confira no extrato",
+  "@latePaid": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "offersPending": "Depósito de corretora a confirmar ({n})",
+  "@offersPending": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "offersDialogTitle": "Depósitos de corretora",
+  "restoreTitle": "Restauração de backup",
+  "staleTitle": "Caixa de outro dia ainda aberto",
+  "staleBody": "{who} abriu o caixa #{id} em {when}. Feche e confira o dinheiro antes de seguir.",
+  "@staleBody": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "later": "Depois",
+  "closeNow": "Fechar agora",
+  "stableOff": "USDT/USDC desligado: {error}",
+  "@stableOff": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "scanReadError": "Erro na leitura: {error}",
+  "@scanReadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "scanBox": "Caixa com {n} {name}",
+  "@scanBox": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pluNotKg": "PLU {plu} está cadastrado como \"un\", mude para kg",
+  "@pluNotKg": {
+    "placeholders": {
+      "plu": {
+        "type": "String"
+      }
+    }
+  },
+  "scanned": "{name} escaneado",
+  "@scanned": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "scannedKg": "{name} {qty} escaneado",
+  "@scannedKg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "pluUnknown": "PLU {code} da balança não cadastrado",
+  "@pluUnknown": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "codeUnknown": "Código {code} não cadastrado",
+  "@codeUnknown": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "pickVariant": "Escolha a variação (tamanho, cor)",
+  "soldByKg": "{name} é vendido por kg: leia a etiqueta da balança",
+  "@soldByKg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "expiredTitle": "Produto vencido no carrinho",
+  "expiredLine": "{name}: {qty} vencido(s)",
+  "@expiredLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "sellAnyway": "Vender mesmo assim",
+  "sellAnywayAsk": "Vender mesmo assim?",
+  "saleDone": "Venda #{id} finalizada",
+  "@saleDone": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "saleDoneTotal": "Venda #{id} finalizada. Total {total}",
+  "@saleDoneTotal": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "saleDoneChange": "Venda #{id} finalizada. Total {total}, troco {change}",
+  "@saleDoneChange": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "change": "Troco",
+  "print": "Imprimir",
+  "newSale": "Nova venda",
+  "printFailed": "Não imprimi: {error}",
+  "@printFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "lnCheckFailed": "Não consegui conferir pagamentos Lightning pendentes: {error}",
+  "@lnCheckFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "mpCheckFailed": "Não consegui conferir Pix Mercado Pago pendentes: {error}",
+  "@mpCheckFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "totalAmount": "Total {amount}",
+  "@totalAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stockTitle": "Estoque",
+  "catName": "Nome da categoria",
+  "chargingNow": "Finalizando a cobrança, tente de novo em instantes",
+  "shiftOpenTitle": "Abrir caixa",
+  "shiftWho": "Quem está no caixa?",
+  "yourName": "Seu nome",
+  "floatLabel": "Dinheiro na gaveta agora (fundo de caixa)",
+  "floatInvalid": "Fundo de caixa inválido",
+  "tapYourName": "Toque no seu nome",
+  "moveSangria": "Sangria (tirar dinheiro)",
+  "moveSuprimento": "Suprimento (pôr dinheiro)",
+  "reasonLabel": "Motivo",
+  "reasonBank": "Depósito no banco",
+  "reasonSupplier": "Pagamento de fornecedor",
+  "reasonOwner": "Retirada do dono",
+  "reasonChange": "Reforço de troco",
+  "reasonFloat": "Fundo adicional",
+  "registerPrint": "Registrar e imprimir",
+  "closeShiftTitle": "Fechar caixa",
+  "changeShiftTitle": "Trocar turno",
+  "expectedCash": "Dinheiro esperado na gaveta",
+  "countedCash": "Dinheiro contado",
+  "invalidValue": "Valor inválido",
+  "diffOk": "Confere",
+  "diffOver": "Sobra {amount}",
+  "@diffOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "diffShort": "Falta {amount}",
+  "@diffShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "diffReason": "Motivo da diferença",
+  "whoTakesOver": "Quem assume o caixa? (começa com {amount})",
+  "@whoTakesOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "theCountedValue": "o valor contado",
+  "changeAndPrint": "Trocar e imprimir",
+  "closeAndPrint": "Fechar e imprimir",
+  "shiftClosedReport": "Caixa #{id} fechado",
+  "@shiftClosedReport": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "printAgain": "Imprimir de novo",
+  "shiftClosedTitle": "Caixa fechado",
+  "shiftHeader": "Caixa #{id} · {who} · desde {when}",
+  "@shiftHeader": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "rowFloat": "Fundo de caixa",
+  "rowCashSales": "Vendas em dinheiro",
+  "rowSuprimentos": "Suprimentos",
+  "rowSangrias": "Sangrias",
+  "rowRefundsCash": "Estornos em dinheiro",
+  "receivedHere": "Recebido neste caixa ({n} vendas)",
+  "@receivedHere": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "parkedSales": "Vendas em aberto: {list}",
+  "@parkedSales": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "movesTitle": "Movimentos",
+  "kindSangriaWord": "Sangria",
+  "kindSuprimentoWord": "Suprimento",
+  "pastShifts": "Caixas anteriores",
+  "pastMatched": "conferiu",
+  "pastDiff": "diferença {diff}: {why}",
+  "@pastDiff": {
+    "placeholders": {
+      "diff": {
+        "type": "String"
+      },
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "addAttendantFirst": "Cadastre outro atendente em Ajustes > Atendentes",
+  "mailNotQueued": "E-mail do fechamento não enfileirado ({error}): será tentado de novo ao abrir o aplicativo",
+  "@mailNotQueued": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "shiftTitle": "Caixa #{id}",
+  "@shiftTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "stmtMail": "Enviar por e-mail",
+  "stmtShiftNow": "Caixa atual",
+  "kpiNet": "Faturamento líquido",
+  "kpiProfit": "Lucro",
+  "kpiSales": "Vendas",
+  "kpiRefunds": "Estornos",
+  "profitNoCost": "vendido sem custo cadastrado",
+  "receivedByRail": "Recebido por forma",
+  "receivedTotal": "Total recebido",
+  "returnedRail": "Devolvido {rail}",
+  "@returnedRail": {
+    "placeholders": {
+      "rail": {
+        "type": "String"
+      }
+    }
+  },
+  "outsideSales": "Fora de venda ({n})",
+  "@outsideSales": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "topSold": "Mais vendidos",
+  "expiringTitle": "Vencimentos",
+  "lotWord": "lote",
+  "reconcileTitle": "Conferência",
+  "canceledSales": "Vendas canceladas",
+  "diffLine": "Caixa #{id} · {who}: {why}",
+  "@diffLine": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      },
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "mailQueued": "Extrato na fila para o seu e-mail",
+  "mailLimit": "Limite de {n} extratos por dia no e-mail (o fechamento do caixa não é afetado)",
+  "@mailLimit": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mailDup": "Este extrato já foi enviado ou está na fila nesta hora",
+  "secReceiving": "Recebimento",
+  "secStore": "Loja",
+  "secData": "Dados",
+  "secSecurity": "Segurança",
+  "secFiscal": "Fiscal",
+  "rowBank": "Banco (Pix e cartão)",
+  "rowNetworks": "Redes (USDT/USDC)",
+  "rowTillMode": "Modo do caixa",
+  "rowScreen": "Tela apaga depois de",
+  "screenNever": "Nunca",
+  "screen30": "30 segundos",
+  "screen60": "1 minuto",
+  "screen300": "5 minutos",
+  "rowAttendants": "Atendentes",
+  "rowAttendantsSub": "Quem pode abrir o caixa",
+  "rowRails": "Formas de pagamento",
+  "rowRailsSub": "Ocultar formas na tela deste caixa",
+  "rowPrintTest": "Imprimir teste",
+  "rowPrintTestSub": "Comprovante de exemplo, sem venda",
+  "rowBackup": "Backup e planilhas",
+  "rowBackupSub": "Cópia cifrada, restaurar, CSV",
+  "rowMail": "Relatórios por e-mail",
+  "rowMailSub": "Fechamento e extrato para o dono",
+  "rowPin": "Trocar PIN",
+  "rowLanguage": "Idioma",
+  "rowFiscal": "Impostos e nota fiscal",
+  "soon": "Em breve",
+  "savedMsg": "Salvo",
+  "printTestSent": "Teste enviado à impressora ({cols} colunas)",
+  "@printTestSent": {
+    "placeholders": {
+      "cols": {
+        "type": "String"
+      }
+    }
+  },
+  "modeBoth": "Ambos",
+  "modeCatalogSub": "Carrinho e produtos",
+  "modePosSub": "Só o valor, como a maquininha",
+  "modeBothSub": "Os dois, com a chave Catálogo | POS no topo",
+  "secBank": "Banco",
+  "secNetworksShort": "Redes",
+  "wizardStep": "Configuração inicial {n}/{total}: {title}",
+  "@wizardStep": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardTitle": "Configuração inicial",
+  "wizardPin": "Digite o PIN para continuar",
+  "wizardSaveContinue": "Salvar e continuar",
+  "wizardFinish": "Concluir",
+  "rowPanel": "Painel da loja",
+  "rowPanelSub": "Ligação deste aparelho ao painel",
+  "panelNotLinked": "Este aparelho ainda não está ligado ao painel.",
+  "panelWaiting": "Aguardando a confirmação da dona no painel",
+  "panelWaitingHow": "No painel, abra Aparelhos e digite este código:",
+  "panelCodeUntil": "Vale até {time}.",
+  "@panelCodeUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "panelBound": "Ligado ao painel",
+  "panelRetired": "Este aparelho foi desativado pelo painel.",
+  "panelDraining": "Este aparelho está sendo desativado pelo painel: termine o que está aberto",
+  "panelLate": "{n} registros ficaram sem enviar ao painel: guarde este aparelho e fale com o suporte IBIRAPAY",
+  "@panelLate": {"placeholders": {"n": {"type": "int"}}},
+  "drainTitle": "Aparelho em desativação: nenhuma venda nova começa aqui",
+  "drainOpen": "Termine: {what}",
+  "@drainOpen": {"placeholders": {"what": {"type": "String"}}},
+  "drainReady": "Tudo certo, falta só o painel concluir.",
+  "drainSales": "vendas abertas",
+  "drainPayments": "pagamentos esperando",
+  "drainExpired": "pagamentos vencidos que ainda podem entrar",
+  "drainRefunds": "estornos a enviar",
+  "drainOffers": "ofertas Solana a decidir",
+  "drainShift": "caixa aberto",
+  "drainMail": "relatórios por enviar",
+  "rowActivate": "Ativar este aparelho com código",
+  "rowActivateSub": "Código do painel da loja",
+  "activateRelay": "Endereço do relay",
+  "activateCode": "Código de ativação",
+  "activateScan": "Ler QR do painel",
+  "activatePaste": "Colar link do painel",
+  "activatePasteBad": "O que foi colado não é um link de ativação do painel.",
+  "activateHost": "Este aparelho vai se ligar a {host}",
+  "@activateHost": {"placeholders": {"host": {"type": "String"}}},
+  "activateGo": "Ativar",
+  "activateResuming": "Concluindo a ativação que ficou pela metade…",
+  "activateDone": "Ativado: {terminal}, loja {shop}.",
+  "@activateDone": {"placeholders": {"terminal": {"type": "String"}, "shop": {"type": "String"}}},
+  "activateSyncOnly": "Este aparelho já sincroniza com o painel. Receber pagamentos depende de configurar a loja no painel.",
+  "panelFingerprint": "Impressão digital do aparelho",
+  "panelFingerprintHint": "O painel mostra a mesma sequência: confira antes de confirmar.",
+  "panelDamaged": "A identidade deste aparelho está danificada. Fale com o suporte IBIRAPAY.",
+  "qrScanTitle": "Ler QR",
+  "qrNotRecognised": "Este QR não é o esperado aqui. Aponte para o QR certo.",
+  "welcomeSubtitle": "Vamos configurar este caixa em poucos passos.",
+  "welcomeStart": "Começar",
+  "releaseTitle": "Liberar pagamentos",
+  "releaseExplain": "Este aparelho sincroniza com o painel, mas ainda não recebe pagamentos (USDT/USDC). Gere um código aqui e o dono o digita no painel.",
+  "releaseGenerate": "Gerar código",
+  "releaseGenerateAgain": "Gerar outro código",
+  "releaseHow": "No painel da loja, abra Aparelhos, escolha este aparelho e digite este código:",
+  "releaseDone": "Pagamentos liberados: este aparelho já pode receber.",
+  "secWallet": "Carteira",
+  "walletIntro": "Uma carteira de 12 palavras guarda o Bitcoin (Lightning, via Spark) e os USDT e USDC (Polygon e Solana). Um papel só para guardar.",
+  "walletNew": "Gerar 12 palavras novas",
+  "walletRestore": "Restaurar de arquivo",
+  "walletTyped": "ou digite as 12 palavras separadas por espaço",
+  "walletOwn": "Usar minhas próprias carteiras",
+  "walletCreated": "Carteira criada",
+  "walletLightning": "Lightning (Spark)",
+  "walletReady": "pronta",
+  "walletPolygon": "USDT e USDC na Polygon",
+  "walletSolana": "USDT e USDC na Solana",
+  "walletLiquid": "Liquid (recebimento DePix)",
+  "walletKept": "Este aparelho guarda só a chave do Spark. As chaves de USDT e USDC não ficam aqui: o dinheiro delas vai direto para a sua carteira.",
+  "walletOther": "Usar outra carteira",
+  "walletOwnNote": "Você vai informar suas próprias carteiras nos próximos passos: a seed do Spark (ou outro Lightning) e os endereços de USDT e USDC.",
+  "walletBackToWords": "Voltar para a carteira de 12 palavras",
+  "walletNeed": "Gere ou restaure a carteira de 12 palavras, ou escolha usar suas próprias carteiras.",
+  "sparkUsesWallet": "O Spark usa a carteira de 12 palavras do passo anterior.",
+  "networksFromWallet": "Endereços da sua carteira de 12 palavras. O USDT e o USDC recebidos caem direto neles.",
+  "fromWalletTag": "da carteira",
+  "signupAsk": "Você ainda não tem cadastro na ibirapay?",
+  "signupLink": "Acesse aqui",
+  "signupRest": "e faça seu cadastro.",
+  "signupDialogHint": "Aponte a câmera de um celular para o QR, ou digite o endereço em outro aparelho.",
+  "privacyPolicy": "Política de privacidade",
+  "activateHowTitle": "Como ativar este aparelho",
+  "activateHow1": "Entre no painel da sua loja: {host}.",
+  "@activateHow1": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "activateHow2": "Abra Aparelhos e escolha Adicionar aparelho.",
+  "activateHow3Desktop": "O painel mostra o código de ativação. Digite o código abaixo.",
+  "activateHow3Phone": "O painel mostra o código de ativação. Toque em Ler QR do painel ou digite o código abaixo.",
+  "activateHow4": "Toque em Ativar. Se o código não funcionar, gere outro no painel.",
+  "recvBannerTitle": "Troca de conta pedida pelo painel",
+  "recvBannerBody": "{who} pediu para trocar onde o dinheiro cai (carteira na rede ou Lightning). Confira o destino e confirme com o PIN.",
+  "@recvBannerBody": {"placeholders": {"who": {"type": "String"}}},
+  "recvBannerWaiting": "Confirmado. O dinheiro só muda de conta quando o painel concluir a troca.",
+  "recvReview": "Revisar",
+  "recvDialogTitle": "Trocar a carteira de recebimento",
+  "recvNewAddress": "Novo endereço (confira com o painel, caractere por caractere)",
+  "recvPolygon": "Polygon (USDT/USDC)",
+  "recvSolana": "Solana (USDT/USDC)",
+  "recvPin": "PIN do dono",
+  "recvConfirm": "Confirmar",
+  "recvDecline": "Recusar",
+  "recvLater": "Depois",
+  "lnFenced": "Há uma troca do backend Lightning esperando o painel. Confirme ou recuse a troca antes de cobrar por Lightning.",
+  "recvLightning": "Lightning",
+  "recvLndHost": "LND remoto em {host}",
+  "@recvLndHost": {"placeholders": {"host": {"type": "String"}}},
+  "recvCertFp": "Impressão do certificado: {fp}",
+  "@recvCertFp": {"placeholders": {"fp": {"type": "String"}}},
+  "recvLndhubHost": "Carteira LndHub em {host}",
+  "@recvLndhubHost": {"placeholders": {"host": {"type": "String"}}},
+  "recvSparkNote": "Cada aparelho usa a própria carteira Spark; o seed nunca viaja.",
+  "recvLnPermissions": "A nova chave pode criar e consultar faturas, não pode pagar.",
+  "panelKeyTitle": "Chave do painel",
+  "panelKeyNone": "Nenhuma chave do painel guardada: este aparelho recusa trocas de conta pedidas pelo painel. Cole a chave que o painel mostra em Recebimento.",
+  "panelKeyPaste": "Colar a chave do painel",
+  "panelKeyHint": "ibirapay-panel-key-v1:…",
+  "panelKeyScan": "Ler o QR do painel",
+  "panelFingerprintQrHint": "Abra o painel em Recebimento, toque em \"Ler QR do aparelho\" e aponte a câmera para este código.",
+  "panelKeyPinned": "Chave guardada: {fingerprint}. Confira com o que o painel mostra.",
+  "@panelKeyPinned": {"placeholders": {"fingerprint": {"type": "String"}}},
+  "panelKeySave": "Guardar",
+  "updateAvailable": "Nova versão {version} disponível",
+  "@updateAvailable": {"placeholders": {"version": {"type": "String"}}},
+  "updateConfirmBody": "A atualização acontece quando não houver pagamento em andamento: nenhuma venda é perdida.",
+  "updateAction": "Atualizar",
+  "updateWaiting": "Esperando um momento sem pagamentos…",
+  "updateDownloading": "Baixando a atualização…",
+  "updateInstalling": "Instalando a atualização. O caixa reabre sozinho.",
+  "updateFailed": "A atualização não concluiu: {why}",
+  "@updateFailed": {"placeholders": {"why": {"type": "String"}}},
+  "updateMissingFiles": "o site não publicou os arquivos desta versão",
+  "updateDownloadFailed": "o download falhou ou não conferiu",
+  "updateSignatureFailed": "a assinatura da release não confere",
+  "updateAptHint": "Versão {version} disponível. Esta instalação é do apt: rode sudo apt update && sudo apt install ibirapay-pdv",
+  "@updateAptHint": {"placeholders": {"version": {"type": "String"}}},
+  "depixPayerTitle": "Dados do pagador (o DePix exige)",
+  "depixPayerName": "Nome completo do pagador",
+  "depixPayerTax": "CPF ou CNPJ (só números)"
+}

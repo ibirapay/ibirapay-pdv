@@ -1,0 +1,442 @@
+syntax = "proto3";
+
+package ibirapay.pdv.v1;
+
+service PdvRelay {
+  rpc CreateCharge(CreateChargeRequest) returns (CreateChargeResponse);
+  rpc Watch(WatchRequest) returns (stream ChargeEvent);
+  // Solana: the till reports every payment it credited (wallet or exchange). The relay checks the signature on
+  // chain itself and records what the shop owes when the IBIRAPAY fee was not in it (billed with the plan).
+  rpc ReportSolanaPayment(ReportSolanaPaymentRequest) returns (ReportSolanaPaymentResponse);
+  // Solana "Pagando de uma corretora?": an exchange sends a plain transfer (no reference), so at most ONE charge per
+  // (shop address, mint) may accept those at a time, across every till. The till takes the lease before it shows
+  // the shop address; an exchange-path report is accepted only for the lease holder and a transfer mined while it
+  // held the lease. A lease ends on EndSolanaExchange, when its charge is fully paid, or at the charge's expiry.
+  rpc StartSolanaExchange(SolanaExchangeRequest) returns (SolanaExchangeResponse);
+  rpc EndSolanaExchange(SolanaExchangeRequest) returns (SolanaExchangeResponse);
+  // The shift-closing report (or an extrato) by e-mail. The till never holds the mail key and never chooses the
+  // recipients: they are bound to its API key by ops. Fixed plain-text template, size caps, a daily cap per key.
+  // Idempotent by outbox_id: asking again after a lost reply never mails twice.
+  rpc SendReport(SendReportRequest) returns (SendReportResponse);
+  // The dashboard's data path. The till pushes what changed in its own database since the last push (an empty batch
+  // is its heartbeat) and pulls the settings the dashboard asked it to apply. Both are scoped to the calling key.
+  rpc PushEvents(PushEventsRequest) returns (PushEventsResponse);
+  rpc PullConfig(PullConfigRequest) returns (PullConfigResponse);
+  // Device identity. A till binds an Ed25519 signing key and an X25519 sealing key to its install_id: RegisterDevice makes it a
+  // CANDIDATE (proof of possession; nothing else changes), the owner types the pairing code shown on the till into the panel
+  // and only then the installation is bound. PushEvents/PullConfig of a bound installation must carry
+  // `x-pdv-device: v2.<install_id>.<unix seconds>.<base64url signature>` (see identity.rs for the signed bytes).
+  rpc RegisterDevice(RegisterDeviceRequest) returns (RegisterDeviceResponse);
+  rpc RefreshPairing(RefreshPairingRequest) returns (RefreshPairingResponse);
+  rpc AckCommand(AckCommandRequest) returns (AckCommandResponse);
+  // The till of an ACTIVATED installation (a `sync` key) asks to be allowed to take payments: it sends the hash of an 8-character code
+  // it shows on its own screen, signed by its device key. The owner types that code in the panel (with 2FA) and only then does the
+  // relay upgrade this same key to `full`. Any-scope key.
+  rpc RequestPaymentRelease(RequestPaymentReleaseRequest) returns (RequestPaymentReleaseResponse);
+
+  // DePix (Pix ➜ DePix through Eulen): the till shows a normal Pix QR and the money lands as DePix on the
+  // shop's OWN Liquid address. The Eulen partner credential is held here, never in the till; the relay only
+  // creates deposits and reads their status, it never touches money. Eulen has NO idempotency (the docs are
+  // explicit: a retry repeats the operation), so the relay maps the till's idem_key to Eulen's qr id: asking
+  // again after a lost reply never shows the customer a second QR. Full keys only, like CreateCharge.
+  rpc CreateDepixDeposit(CreateDepixDepositRequest) returns (CreateDepixDepositResponse);
+  // Every real answer read here is ALSO recorded for GetDepixPaidStates: a till asking about its own sale
+  // keeps the relay's picture of that deposit current for free.
+  rpc GetDepixDepositStatus(GetDepixDepositStatusRequest) returns (GetDepixDepositStatusResponse);
+  // The shop's OPEN DePix REVERSALS: deposits the relay SAW PAID (Bacen: a Pix can be reverted for ~80
+  // days after it landed, the MED) whose reversal was never closed by a later PAID word — money the till
+  // already credited and must show as taken back. Transient answers (under_review, delayed, error)
+  // change nothing here: only a paid word closes a reversal (fail-closed). The relay keeps watching paid deposits on a sweep precisely
+  // because the till stopped polling the sale days ago. ABSENCE from this list is the other word: a
+  // deposit that left it had its reversal replaced by a non-reversal (a denied MED — un-mark it) or was
+  // never reversed. The list is the ledger, not a windowed view: a reversal stays listed until Eulen
+  // says otherwise, however long after the sale the till learns it. Every response carries a strict
+  // snapshot revision (GetDepixPaidStatesResponse): a till MUST ignore any snapshot whose revision
+  // is not greater than the newest it has already applied — absence is a word, so an old list
+  // arriving late would unsay it.
+  rpc GetDepixPaidStates(GetDepixPaidStatesRequest) returns (GetDepixPaidStatesResponse);
+
+  // NO API key: the activation code the owner got from the panel is the credential. A new device proves it holds its Ed25519 key,
+  // is bound to a terminal of the shop and receives its relay API key sealed to its X25519 key. Every refusal about the code (wrong,
+  // expired, used, canceled) is the same NOT_FOUND; failed attempts are throttled per client address, subnet and in total.
+  rpc Enroll(EnrollRequest) returns (EnrollResponse);
+}
+
+message CreateChargeRequest {
+  string request_id = 1;
+  string token_symbol = 2;
+  string shop_address = 3;
+  string units = 4;
+  // Optional: the charge id chosen by the till (a random UUID). The relay uses exactly it, or refuses: a relay
+  // can then neither reuse a paid charge nor hand one charge (one pay address) to two tills. Empty = the relay
+  // generates one.
+  string charge_id = 5;
+  // "" or "polygon" = the CREATE2 forwarder charge above. "solana" = a Solana Pay charge: shop_address is the shop's
+  // base58 wallet, token_symbol USDC|USDT, and reference is required.
+  string network = 6;
+  // Solana only: a random base58 32-byte key chosen by the till. The relay puts it (readonly, non-signer) in the
+  // shop transfer of the transaction it builds, and the till finds the payment by it on its own nodes.
+  string reference = 7;
+}
+
+message CreateChargeResponse {
+  string charge_id = 1;
+  uint64 chain_id = 2;
+  string token_contract = 3;
+  string pay_address = 4;
+  string units = 5;
+  string fee_units = 6;
+  string total_units = 7;
+  string expires_at = 8;
+  string bitgo_factory = 9;
+  string implementation = 10;
+  string splitter = 11;
+  // "polygon" or "solana". For solana: chain_id 0, token_contract = mint, pay_address = reference, fee_units = the
+  // flat fee the customer pays IBIRAPAY in a second transfer of the same transaction (outside the shop's amount),
+  // total_units = units + fee_units, bitgo/implementation/splitter empty, and pay_url = the Solana Pay transaction
+  // request URL (https) the till puts in the QR as "solana:" + the url-encoded pay_url.
+  string network = 12;
+  string pay_url = 13;
+}
+
+message WatchRequest {
+  repeated string charge_ids = 1;
+  // Legacy: one checkpoint for every charge. Above 0 the stream sends NO markers (a global id cannot vouch for
+  // a charge added since). Exclusive with after_event_ids.
+  int64 after_event_id = 2;
+  // Per-charge checkpoints, keys among charge_ids; a charge without one replays from the start. Markers then
+  // vouch for every charge's events after its own checkpoint.
+  map<string, int64> after_event_ids = 3;
+}
+
+message ChargeEvent {
+  int64 event_id = 1;
+  string charge_id = 2;
+  string token_contract = 3;
+  string tx_hash = 4;
+  int64 log_index = 5;
+  string units = 6;
+  int64 block_number = 7;
+  // Marker, charge_id empty: every event of the watched charges at or below this finalized block was sent
+  // before it (the relay's sealed cursor: never rescanned, committed with its events). Sent after each replay and at least every 15 s, so a quiet stream proves it is alive.
+  int64 scanned_through_block = 8;
+}
+
+// Idempotent: the same (charge_id, signature) gets the same answer; a signature already reported for another
+// charge is refused (ALREADY_EXISTS), so one transfer is billed once.
+message ReportSolanaPaymentRequest {
+  string charge_id = 1;
+  string signature = 2;
+  // The transfer to claim: "<outer>" or "<outer>.<inner>" (a payment transfer of the transaction). A charge may settle several of one
+  // transaction, each claimed on its own; the answer repeats the instruction. Empty = the first eligible one not yet claimed.
+  string instruction = 3;
+}
+
+message ReportSolanaPaymentResponse {
+  // the transaction names the charge's reference (wallet path) or not (exchange path)
+  bool via_reference = 1;
+  // the same transaction paid fee_units of the charge's mint to the IBIRAPAY fee recipient
+  bool fee_paid = 2;
+  // what the shop owes IBIRAPAY for this payment: 0 when fee_paid, else the charge's fee_units
+  string owed_units = 3;
+  // The transfer this claim settled, as the relay verified it on chain: the instruction ("<outer>" or "<outer>.<inner>") and ITS
+  // amount in token units. A till credits exactly this (never the transaction's total gain): one transaction may hold transfers
+  // that belong to other charges.
+  string instruction = 4;
+  string shop_units = 5;
+}
+
+message SolanaExchangeRequest {
+  string charge_id = 1;
+}
+
+// Start: FAILED_PRECONDITION while another charge holds the lease of that address and mint. Both are idempotent.
+message SolanaExchangeResponse {
+  // RFC 3339; the lease covers transfers mined from here until it ends
+  string started_at = 1;
+}
+
+message SendReportRequest {
+  // The till's own id for this report (its outbox row): 8 to 64 of A-Z a-z 0-9 . _ -
+  string outbox_id = 1;
+  // Goes after the fixed subject prefix; 1 to 80 characters.
+  string title = 2;
+  // Plain text, at most 20000 bytes: the same lines as the printed report.
+  string body = 3;
+  // Optional attachment (the CSV of the shift): a file name of A-Z a-z 0-9 . _ - and at most 512000 bytes.
+  string csv_name = 4;
+  bytes csv = 5;
+}
+
+message SendReportResponse {
+  string resend_id = 1;
+  // This outbox_id had already been mailed: nothing was sent now.
+  bool already_sent = 2;
+  // Where it went, masked ("d***@loja.example"): the till shows it, it never learns the full address.
+  repeated string sent_to = 3;
+}
+
+// One changed row of the till's database. The relay stores the payload as sent and never interprets it.
+message TillEvent {
+  // The till's own id: 8 to 80 of A-Z a-z 0-9 . _ : -
+  string event_id = 1;
+  // The table the row belongs to, one of a fixed list (INVALID_ARGUMENT otherwise).
+  string kind = 2;
+  // RFC 3339
+  string occurred_at = 3;
+  // A JSON object, at most 16384 bytes.
+  string payload_json = 4;
+}
+
+message TillStatus {
+  string app_version = 1; // 1 to 40 characters
+  uint32 build = 2;
+  // 0 to 100, or -1 when unknown
+  int32 battery = 3;
+  // catalogo | pos | ambos
+  string mode = 4;
+  // What the till says about its own backlog (a device assertion, not financial proof). Absent = an app that does not say.
+  optional uint32 pending_events = 5;
+  optional uint32 dead_events = 6;
+  optional uint32 pending_payments = 7;
+  optional uint32 status_version = 8;
+  // draining only: a JSON object of what the till still has to settle (at most 1000 bytes)
+  optional string drain_blockers = 9;
+}
+
+// At most 200 events and 512000 bytes per call. Idempotent by (install_id, event_id) within the shop; the whole batch is stored or none of it.
+message PushEventsRequest {
+  repeated TillEvent events = 1;
+  TillStatus status = 2;
+  // The POS: a random UUID (not the nil one) the app makes once on its own device. It is what the dashboard calls a
+  // POS, so a new API key for the same terminal (reprovisioning) never duplicates its events, and a factory-reset
+  // device with a new install_id never collides with its old history.
+  string install_id = 3;
+}
+
+message PushEventsResponse {
+  uint32 accepted = 1;
+  // already stored by an earlier call
+  uint32 duplicates = 2;
+}
+
+message PullConfigRequest {
+  // The rev the till already applied (0 = none).
+  int64 since_rev = 1;
+  string install_id = 2;
+  // Informational: a BOUND installation is always answered with `commands`, an unbound one with rev/settings.
+  bool commands_supported = 3;
+  // What this app can process: settings, drain. A graceful retire needs `drain`.
+  repeated string capabilities = 4;
+}
+
+message PullConfigResponse {
+  // The current rev (0 = the dashboard never configured this till).
+  int64 rev = 1;
+  // rev > since_rev: settings below are the full set to apply.
+  bool changed = 2;
+  map<string, string> settings = 3;
+  // Bound installations only: the pending commands, oldest first, at most 20. A command stays here until it is acknowledged.
+  repeated Command commands = 4;
+  // unbound | active: whether a device key drives this installation (the till shows it)
+  string install_state = 5;
+  // the shop of the calling key: part of what a command acknowledgement signs
+  string shop_id = 6;
+  // full | sync: whether this key may take payments (a `sync` key cannot create or watch them until the owner releases it)
+  string key_scope = 7;
+}
+
+message Command {
+  string id = 1;
+  // settings | drain | resume
+  string kind = 2;
+  // `settings`: the FULL configuration at target_rev (a JSON object of string values)
+  string payload_json = 3;
+  int64 target_rev = 4;
+  string expires_at = 5;
+  // drain / resume: the control epoch the command was made in (0 for settings)
+  int64 epoch = 6;
+}
+
+// All three carry their own proof of possession, signed by `sign_pub`, over bytes defined in identity.rs.
+message RegisterDeviceRequest {
+  string install_id = 1;
+  bytes sign_pub = 2; // Ed25519, 32 bytes
+  bytes seal_pub = 3; // X25519, 32 bytes
+  // the installation this one replaces (a restore on the same device), or empty
+  string supersedes_install_id = 4;
+  // sha256("ibirapay-pair-v1\n" || install_id || code); the code stays on the till
+  bytes pair_hash = 5;
+  int64 ts = 6;
+  bytes sig = 7;
+}
+
+message RegisterDeviceResponse {
+  // candidate = waiting for the owner; bound = this key already drives the installation
+  string state = 1;
+  string pair_expires = 2;
+  // candidate only: the code the till shows is expired or burned (5 wrong tries): send RefreshPairing
+  bool code_unusable = 3;
+}
+
+message RefreshPairingRequest {
+  string install_id = 1;
+  bytes sign_pub = 2;
+  bytes pair_hash = 3;
+  int64 ts = 4;
+  bytes sig = 5;
+}
+
+message RefreshPairingResponse {
+  string pair_expires = 1;
+}
+
+message AckCommandRequest {
+  string install_id = 1;
+  string command_id = 2;
+  // applied | refused
+  string status = 3;
+  // a JSON object of at most 4096 bytes, signed exactly as sent
+  string result_json = 4;
+  bytes sig = 5;
+}
+
+message AckCommandResponse {}
+
+message RequestPaymentReleaseRequest {
+  string install_id = 1;
+  // sha256("ibirapay-release-v1\n" || install_id || code); the code stays on the till
+  bytes release_hash = 2;
+  int64 ts = 3;
+  // Ed25519 by the installation's device key over `release_message` (identity.rs)
+  bytes sig = 4;
+}
+
+message RequestPaymentReleaseResponse {
+  string expires_at = 1;
+}
+
+// amount_in_cents: the exact BRL the customer will pay in Pix (1 to 1000000000 = R$ 0,01 to R$ 10.000.000).
+// payer_name and payer_tax_number (CPF or CNPJ, digits only) are REQUIRED by Eulen on every Pix.
+// depix_address: the shop's own Liquid address (lq1...), configured on the till by the store owner. It must
+// equal the address ops set for the shop (`pdv-relay key set-depix-address`), which happens BEFORE the shop's
+// first deposit: a till can neither establish the address nor move it (11-17 review), and a deposit that
+// arrives with no address set, or a different one, is refused. A changed pin never breaks a replay: a QR
+// already created keeps being returned under the idem_key it was created with.
+// Idempotent by (shop, idem_key): the same idem_key with the same amount/payer/address answers with the
+// same qr id; with any of them different it answers ALREADY_EXISTS (that key belongs to another sale).
+// idem_key must be UNIQUE IN THE SHOP — tills prefix it with their install id, because every till of a
+// shop shares one namespace and the relay cannot tell the tills apart (the key only fixes the shop).
+// A shop whose DePix deposits follow a receiving CHAIN (relay migration 0031) sends an EMPTY depix_address and
+// is served one new address per order — never a reused one — in the response. The order the address is named
+// for is this request's own idem_key. A till that still sends an address is refused rather than served with an
+// address it never derived.
+message CreateDepixDepositRequest {
+  string idem_key = 1;
+  int64 amount_in_cents = 2;
+  string payer_name = 3;
+  string payer_tax_number = 4;
+  string depix_address = 5;
+  // 6 was an order name the till would have sent; the allocator answers the idem_key instead, so the number
+  // is kept out of use (an old till sending it must not be read as something else).
+  reserved 6;
+  reserved "order_ref";
+}
+
+message CreateDepixDepositResponse {
+  // Eulen's qr id: the only handle GetDepixDepositStatus takes
+  string qr_id = 1;
+  // the Pix copia e cola: the till renders the QR from THIS when qr_image_url is empty
+  string qr_copy_paste = 2;
+  // may be empty: an image of the QR, if Eulen rendered one
+  string qr_image_url = 3;
+  // RFC 3339: after this the QR is expired; the till stops accepting it
+  string expires_at = 4;
+  // true when this answer repeats an earlier call's (the idem_key had been seen)
+  bool duplicate = 5;
+  // The Liquid address THIS deposit was created for, always: the shop's pinned one, or the one the relay
+  // asked the allocator for this order. The till re-derives chain_index from the wallet it already holds and
+  // shows the QR only when it lands on THIS address — a mismatch is a state ("that address is not ours"),
+  // never a number. A replay answers the address the row was created with, so a chain that moved on since
+  // does not move an old QR.
+  string depix_address = 6;
+  // The receiving-chain index [depix_address] came from. 0 = none: this shop pins one address, or the deposit
+  // predates rotation (its address is then the one the request named, which is what the row was created with).
+  int64 chain_index = 7;
+}
+
+message GetDepixDepositStatusRequest {
+  string qr_id = 1;
+}
+
+message GetDepixDepositStatusResponse {
+  // exactly Eulen's vocabulary: pending | under_review | approved | depix_sent | delayed |
+  // expired | refunded | canceled | error. The till maps approved/depix_sent to settled and
+  // expired/canceled/refunded to failed. EVERYTHING ELSE KEEPS THE ROW PENDING: under_review/delayed are
+  // review holds, and Eulen documents `error` as REVERSIBLE (a deposit in error has reached approved after
+  // a poll said error) — treating it as failed could start a second collection for a paid sale. Keep
+  // polling and show the operator a manual-review state; only the three words above close a sale.
+  // Unknown to an older till: keep pending (fail closed).
+  string status = 1;
+  // what was actually paid into the QR, cents: the till credits ONLY an exact match of the sale
+  int64 value_in_cents = 2;
+  // set once depix_sent: the Liquid (or Spark/Arkade) txid the DePix landed with
+  string blockchain_tx_id = 3;
+  // present on under_review/refunded: Eulen's reason codes (PAST_DAILY_LIMIT, BLOCKED_USER,
+  // HIGH_VELOCITY, PAYER_MISMATCH), space separated
+  string rejection_reasons = 4;
+}
+
+message GetDepixPaidStatesRequest {}
+
+message DepixPaidState {
+  // the same qr id CreateDepixDeposit returned (the till's payment ref carries it)
+  string qr_id = 1;
+  // the reversal word Eulen ACTUALLY answered (always refunded or canceled here)
+  string status = 2;
+  // when that word was observed, epoch seconds
+  int64 observed_at_secs = 3;
+  // LIMITATION the owner accepted for this release (review HIGH 11-17): MED can be PARTIAL and can
+  // be invoked repeatedly, but Eulen's status carries only the original gross value — no refunded
+  // cents. So a listed reversal is treated by tills as the FULL sale taken back. Partial MEDs are
+  // rare; when they happen the shop under-states the money it kept. If Eulen ever exposes the
+  // refunded amount, a cumulative reversed_cents belongs here and the till marks the difference,
+  // not the whole sale.
+}
+
+message GetDepixPaidStatesResponse {
+  repeated DepixPaidState states = 1;
+  // The order THIS list was taken in: a strictly increasing token from the database itself, read
+  // with the rows in one snapshot. ABSENCE is a word ("not reversed"), so a stale snapshot applied
+  // after a fresh one would unsay it: the till keeps the highest revision it has applied and
+  // IGNORES any response whose revision is not greater. An empty list with a newer revision is the
+  // word; an older revision is silence, and changes nothing.
+  int64 snapshot_rev = 2;
+}
+
+message EnrollRequest {
+  // as typed; the relay forgives case, spaces, hyphens and look-alike letters
+  string code = 1;
+  string install_id = 2;
+  bytes sign_pub = 3; // Ed25519, 32 bytes
+  bytes seal_pub = 4; // X25519, 32 bytes
+  // what the device calls itself (information only, at most 80 characters)
+  string serial = 5;
+  int64 ts = 6;
+  // Ed25519 by sign_pub over enroll_message (identity of the code, the installation, both keys, the serial and ts)
+  bytes sig = 7;
+  // The device already has a relay key and means to REPLACE it. The relay refuses a mismatch with the activation (a code made for
+  // another device, or a replacement code on a device that has no key) BEFORE the code is spent.
+  bool replacing = 8;
+}
+
+message EnrollResponse {
+  string shop_id = 1;
+  string shop_label = 2;
+  string terminal_label = 3;
+  string key_id = 4;
+  // full | sync: a sync key cannot create or watch payments
+  string scope = 5;
+  // ephemeral X25519 public (32) || nonce (12) || ChaCha20-Poly1305 ciphertext of the API key; see enroll.rs for the derivation
+  bytes sealed_key = 6;
+}

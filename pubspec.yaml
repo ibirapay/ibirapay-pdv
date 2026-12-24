@@ -1,0 +1,50 @@
+name: ibirapay_pdv
+description: "IBIRAPAY Caixa: ponto de venda com Bitcoin, stablecoins, Pix e cartao."
+publish_to: 'none'
+version: 0.2.16+6
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  camera: ^0.12.1
+  breez_sdk_spark_flutter:
+    git:
+      url: https://github.com/ibirapay/spark-sdk.git
+      ref: d2ca7cfc6a8efbd15328b05c3fb617e0f7e781ef
+      path: packages/flutter
+  cryptography: ^2.9.0
+  drift: ^2.35.2
+  drift_flutter: ^0.3.1
+  fixnum: ^1.1.1
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_secure_storage: ^11.2.0
+  grpc: ^5.2.0
+  intl: any  # pinned by flutter_localizations
+  image_picker: ^1.2.4
+  # diretas só para ligar o photo picker do sistema em API 33–35 (useAndroidPhotoPicker):
+  # por padrão o plugin só o usa em API 36+ (lib/photo_page.dart)
+  image_picker_android: ^0.8.13
+  image_picker_platform_interface: ^2.11.2
+  mobile_scanner: ^7.4.2
+  path_provider: ^2.1.6
+  pointycastle: ^4.0.0
+  protobuf: ^6.1.0
+  qr_flutter: ^4.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  drift_dev: ^2.35.1
+  build_runner: ^2.16.2
+
+flutter:
+  uses-material-design: true
+  generate: true  # gen-l10n: lib/l10n/*.arb -> AppLocalizations (l10n.yaml)
+  assets:
+    - assets/logo.png  # IBIRAPAY logo from the site, dark tile, rendered 512 px
+    - assets/icons/  # coin/network marks, trustwallet/assets logo.png re-encoded at 144 px

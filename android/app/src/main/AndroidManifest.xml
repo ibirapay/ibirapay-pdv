@@ -1,0 +1,77 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- barcode scan, product photos, LndHub QR; a handheld without a camera still installs -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <!-- fotos da galeria: sem READ_MEDIA_IMAGES (política de fotos/vídeos do Google Play; em API 33+ vale o
+         seletor do sistema, lib/photo_page.dart). Só Android < 33 pede armazenamento, para a galeria in-app -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <!-- camera_android_camerax injeta camera.any como required=true; sem o replace, a Play
+         filtra da loja quem não tem câmera nenhuma (o comentário acima diz o contrário) -->
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" tools:replace="android:required"/>
+    <!-- InfiniteTap: TapResultActivity brings the till's task back after the InfinitePay app charged the card -->
+    <uses-permission android:name="android.permission.REORDER_TASKS"/>
+    <application
+        android:label="IBIRAPAY Caixa"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- InfiniteTap result (lib/infinitetap.dart): the InfinitePay app opens ibirapaycaixa://infinitetap/result -->
+        <activity
+            android:name=".TapResultActivity"
+            android:exported="true"
+            android:noHistory="true"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="ibirapaycaixa" android:host="infinitetap"/>
+            </intent-filter>
+        </activity>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <!-- the built-in thermal printer (MHT-M3, Q2I): without this the bind is refused by package visibility -->
+        <package android:name="com.iposprinter.iposprinterservice"/>
+        <!-- FreeKiosk's update lease provider (lib/update_lease.dart): same package-visibility rule -->
+        <package android:name="com.freekiosk"/>
+        <!-- the InfinitePay app (InfiniteTap): the Tap deeplink is sent to this package only -->
+        <package android:name="io.cloudwalk.infinitepaydash"/>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>

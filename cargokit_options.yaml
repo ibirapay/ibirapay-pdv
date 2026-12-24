@@ -1,0 +1,3 @@
+# Build the Spark SDK from our pinned fork, never Breez's precompiled release: their binary lacks our
+# operator patches (RETURNED fallback, durable nonces). Cargokit only downloads when rustup is missing.
+use_precompiled_binaries: false
